@@ -16,3 +16,11 @@ ITYouTubers — сообщество каналов с IT контентом. М
 npm install
 npm run dev
 ```
+
+### Еженедельный видеодайджест
+
+`npm run video:digest:weekly` выводит предпросмотр за последнюю завершённую неделю (понедельник — воскресенье, UTC). Скрипт читает каталог MongoDB и подбирает ролики через OpenAI. Нужны `MONGODB_URI` и `OPEN_API_KEY`.
+
+Для публикации запусти `npm run video:digest:weekly -- --publish`. Скрипт отправит текст через `TELEGRAM_BOT_TOKEN` в `TELEGRAM_CHANNEL_ID`. Для Coolify добавь задачу `node /app/lib/weeklyVideoDigest.js --publish` с расписанием `0 9 * * 1` по времени сервера.
+
+Повторный запуск для опубликованной недели возвращает ID сообщения. Если Telegram не подтвердил доставку и выпуск остался с `claimedAt` без `messageId` в `weeklyVideoDigests`, проверь канал перед повторной отправкой. Если сообщения в канале нет, удали запись этой недели и повтори запуск.

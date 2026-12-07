@@ -14,6 +14,7 @@
     "test": "jest",
     "update": "node ./scrapper.js",
     "video:digest": "node ./sendVideoDigest.js",
+    "video:digest:weekly": "node ./lib/weeklyVideoDigest.js",
     "telegram:update": "node ./lib/telegram.js update",
     "telegram:digest": "node ./lib/telegram.js digest"
   },
